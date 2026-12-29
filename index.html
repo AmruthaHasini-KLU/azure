@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudLab | Interactive Cloud Learning</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080d19;
+  --panel: #111a2b;
+  --panel2: #172338;
+  --text: #f3f6ff;
+  --muted: #9baac2;
+  --blue: #60a5fa;
+  --cyan: #42d9e8;
+  --green: #4ade80;
+  --border: #26364e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Inter, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(8,13,25,.95);
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+.logo { font-size: 22px; font-weight: 800; }
+.logo span { color: var(--cyan); }
+
+nav { display: flex; gap: 22px; }
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+nav a:hover { color: var(--cyan); }
+
+.container { max-width: 1150px; margin: auto; padding: 45px 22px; }
+
+.hero {
+  padding: 55px 0 45px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.tag {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+h1 { font-size: clamp(36px,5vw,58px); line-height: 1.12; }
+.gradient {
+  background: linear-gradient(90deg,#60a5fa,#42d9e8);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 20px 0;
+  max-width: 600px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 19px;
+  background: var(--blue);
+  color: #07101e;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn.secondary {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.hero-visual {
+  background: radial-gradient(circle at center,#173a61,#101a2b 65%);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  min-height: 270px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.cloud-icon { font-size: 75px; margin-bottom: 15px; }
+.hero-visual strong { font-size: 19px; }
+.hero-visual small { color: var(--muted); display: block; margin-top: 9px; }
+
+.section { margin-top: 55px; scroll-margin-top: 90px; }
+.section-heading { margin-bottom: 23px; }
+.section-heading h2 { font-size: 26px; margin-bottom: 9px; }
+.section-heading p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 15px;
+  transition: .2s;
+}
+.card:hover { border-color: var(--blue); transform: translateY(-3px); }
+.card .emoji { font-size: 28px; margin-bottom: 14px; }
+.card h3 { font-size: 16px; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+.simulator {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+.tab {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--panel2);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tab.active { background: var(--blue); color: #07101e; font-weight: 700; }
+
+.result {
+  background: #0b1423;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  line-height: 1.8;
+}
+.result h3 { margin-bottom: 8px; }
+.result p { color: var(--muted); font-size: 14px; }
+.result ul { padding-left: 20px; color: var(--muted); font-size: 13px; margin-top: 12px; }
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+.service {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+}
+.service:hover { border-color: var(--cyan); }
+.service small { display: block; color: var(--muted); margin-top: 6px; }
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+.step {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  padding: 18px 14px;
+  text-align: center;
+  border-radius: 10px;
+  min-width: 115px;
+  color: var(--muted);
+}
+.step.done { border-color: var(--green); color: var(--green); }
+.arrow { color: var(--cyan); font-size: 20px; }
+
+.question {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.question h3 { font-size: 15px; margin-bottom: 13px; }
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin: 7px 0;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+.option:hover { border-color: var(--blue); }
+.option.correct { border-color: var(--green); background: #123425; }
+.option.wrong { border-color: #f87171; background: #3a2027; }
+.option:disabled { cursor: default; }
+
+#score { margin: 20px 0; color: var(--cyan); font-weight: 700; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding: 28px;
+  margin-top: 70px;
+  font-size: 12px;
+}
+
+@media(max-width:750px) {
+  nav { display: none; }
+  .hero { grid-template-columns: 1fr; padding-top: 30px; }
+  .grid { grid-template-columns: 1fr; }
+  .service-list { grid-template-columns: 1fr; }
+  .container { padding: 30px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Cloud<span>Lab.</span></div>
+  <nav>
+    <a href="#learn">Learn</a>
+    <a href="#simulator">Simulator</a>
+    <a href="#azure">Azure</a>
+    <a href="#deploy">Deployment</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div>
+    <div class="tag">YOUR INTERACTIVE CLOUD PLAYGROUND</div>
+    <h1>Understand Cloud.<br><span class="gradient">Build Your Future.</span></h1>
+    <p>
+      Explore cloud computing through interactive lessons, practical
+      simulations and challenges. Learn the concepts behind modern
+      cloud platforms, one step at a time.
+    </p>
+    <button class="btn" onclick="goTo('learn')">Start Learning →</button>
+    <button class="btn secondary" onclick="goTo('quiz')">Test Knowledge</button>
+  </div>
+
+  <div class="hero-visual">
+    <div>
+      <div class="cloud-icon">☁️</div>
+      <strong>Welcome to CloudLab</strong>
+      <small>Learn · Experiment · Understand</small>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="learn">
+  <div class="section-heading">
+    <h2>01. Cloud Computing Fundamentals</h2>
+    <p>Understand the building blocks of cloud technology.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">☁️</div>
+      <h3>What is Cloud Computing?</h3>
+      <p>Using computing resources such as servers, storage and databases over the internet instead of managing all the hardware yourself.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3>Cloud Regions</h3>
+      <p>Geographical areas containing cloud infrastructure. Regions help organizations choose where their applications and data are hosted.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔐</div>
+      <h3>Cloud Security</h3>
+      <p>Protecting cloud resources through identity management, permissions, encryption and security monitoring.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">⚙️</div>
+      <h3>Scalability</h3>
+      <p>Increasing or decreasing resources based on application demand.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💾</div>
+      <h3>Cloud Storage</h3>
+      <p>Storing files, backups and application data using remotely managed infrastructure.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🚀</div>
+      <h3>Cloud Deployment</h3>
+      <p>Making an application available to users through cloud-hosted infrastructure.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="simulator">
+  <div class="section-heading">
+    <h2>02. Service Model Simulator</h2>
+    <p>Choose a cloud service model to understand who manages what.</p>
+  </div>
+
+  <div class="simulator">
+    <div class="tabs">
+      <button class="tab active" onclick="showModel('iaas',this)">IaaS</button>
+      <button class="tab" onclick="showModel('paas',this)">PaaS</button>
+      <button class="tab" onclick="showModel('saas',this)">SaaS</button>
+    </div>
+    <div class="result" id="modelResult"></div>
+  </div>
+</section>
+
+<section class="section" id="azure">
+  <div class="section-heading">
+    <h2>03. Explore Microsoft Azure</h2>
+    <p>Select an Azure service to understand its purpose.</p>
+  </div>
+
+  <div class="simulator">
+    <div class="service-list">
+      <button class="service" onclick="showService('vm')">🖥️ Azure Virtual Machines<small>Cloud-based computing</small></button>
+      <button class="service" onclick="showService('storage')">📦 Azure Blob Storage<small>Object storage for files and data</small></button>
+      <button class="service" onclick="showService('web')">🌐 Azure Static Web Apps<small>Host static web applications</small></button>
+      <button class="service" onclick="showService('sql')">🗄️ Azure SQL Database<small>Managed relational database</small></button>
+      <button class="service" onclick="showService('functions')">⚡ Azure Functions<small>Serverless event-driven computing</small></button>
+      <button class="service" onclick="showService('identity')">🔐 Microsoft Entra ID<small>Identity and access management</small></button>
+    </div>
+    <div class="result" id="serviceResult" style="margin-top:16px">
+      <h3>Explore Azure services</h3>
+      <p>Choose any service above to discover what it does and where it is useful.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="deploy">
+  <div class="section-heading">
+    <h2>04. Deployment Pipeline Simulator</h2>
+    <p>See how a web application can move from code to a live website.</p>
+  </div>
+
+  <div class="simulator">
+    <div class="pipeline">
+      <div class="step" id="s1">💻<br>Source Code</div>
+      <span class="arrow">→</span>
+      <div class="step" id="s2">🐙<br>GitHub</div>
+      <span class="arrow">→</span>
+      <div class="step" id="s3">⚙️<br>GitHub Actions</div>
+      <span class="arrow">→</span>
+      <div class="step" id="s4">☁️<br>Azure</div>
+      <span class="arrow">→</span>
+      <div class="step" id="s5">🌐<br>Live Website</div>
+    </div>
+    <p id="deployStatus" style="color:var(--muted);text-align:center;margin:15px">
+      Ready to simulate deployment.
+    </p>
+    <div style="text-align:center">
+      <button class="btn" id="deployButton" onclick="runDeployment()">Run Deployment →</button>
+      <button class="btn secondary" onclick="resetDeployment()">Reset</button>
+    </div>
+    <p style="font-size:11px;margin-top:14px;color:var(--muted)">
+      Educational simulation only. No actual cloud resources are created.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="quiz">
+  <div class="section-heading">
+    <h2>05. Knowledge Check</h2>
+    <p>Test what you have learned. Select an answer for each question.</p>
+  </div>
+
+  <div class="simulator">
+    <div id="quizArea"></div>
+    <div id="score"></div>
+    <button class="btn" onclick="submitQuiz()">Submit Quiz</button>
+    <button class="btn secondary" onclick="restartQuiz()">Restart</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>CloudLab · Interactive Cloud Learning Playground</p>
+  <p style="margin-top:8px">Learn cloud concepts through experimentation.</p>
+</footer>
+
+<script>
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+// SERVICE MODEL SIMULATOR
+const models = {
+  iaas: {
+    title:"Infrastructure as a Service (IaaS)",
+    example:"Example: Azure Virtual Machines",
+    description:"Rent virtualized computing infrastructure. You manage the operating system, applications and data, while the provider manages the physical infrastructure.",
+    items:["Physical data centre: Provider","Networking hardware: Provider","Virtualization: Provider","Operating system: Customer","Applications and data: Customer"]
+  },
+  paas: {
+    title:"Platform as a Service (PaaS)",
+    example:"Example: Azure App Service",
+    description:"Use a managed platform to build and deploy applications without managing the underlying operating system or physical servers.",
+    items:["Physical infrastructure: Provider","Operating system: Provider","Runtime environment: Provider","Application code: Customer","Application data: Customer"]
+  },
+  saas: {
+    title:"Software as a Service (SaaS)",
+    example:"Example: Microsoft 365",
+    description:"Use ready-made software over the internet. The provider manages the application and its underlying infrastructure.",
+    items:["Physical infrastructure: Provider","Operating system: Provider","Application: Provider","Application updates: Provider","User data and access configuration: Customer"]
+  }
+};
+
+function showModel(type,button) {
+  const m = models[type];
+  document.getElementById("modelResult").innerHTML = `
+    <h3>${m.title}</h3>
+    <p>${m.description}</p>
+    <p style="color:var(--cyan);margin-top:12px">${m.example}</p>
+    <ul>${m.items.map(x=>`<li>${x}</li>`).join("")}</ul>
+  `;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  if(button) button.classList.add("active");
+}
+showModel("iaas");
+
+// AZURE SERVICE EXPLORER
+const services = {
+  vm:["Azure Virtual Machines","Provides virtual servers in the cloud. You can choose an operating system, configure resources and install software.","Useful for hosting applications that need operating-system-level control."],
+  storage:["Azure Blob Storage","Stores large amounts of unstructured data such as images, videos, documents and backups.","Useful for media storage, backups and static content."],
+  web:["Azure Static Web Apps","Hosts static web applications and can integrate with GitHub-based deployment workflows.","Useful for deploying HTML, CSS and JavaScript websites."],
+  sql:["Azure SQL Database","A managed relational database service based on Microsoft SQL Server technology.","Useful for applications that need structured relational data."],
+  functions:["Azure Functions","Runs small pieces of code in response to events without requiring you to manage servers.","Useful for automation, APIs and event-driven tasks."],
+  identity:["Microsoft Entra ID","Provides identity and access management for users, applications and resources.","Useful for authentication, access control and organizational identity."]
+};
+
+function showService(id) {
+  const s = services[id];
+  document.getElementById("serviceResult").innerHTML = `
+    <h3>${s[0]}</h3>
+    <p style="margin-top:9px">${s[1]}</p>
+    <p style="margin-top:12px;color:var(--cyan)">Real-world use case</p>
+    <p>${s[2]}</p>
+  `;
+}
+
+// DEPLOYMENT SIMULATOR
+let deploymentRunning = false;
+
+function runDeployment() {
+  if(deploymentRunning) return;
+  deploymentRunning = true;
+
+  const button = document.getElementById("deployButton");
+  const status = document.getElementById("deployStatus");
+  button.disabled = true;
+  button.textContent = "Deploying...";
+
+  const messages = [
+    "Step 1: Preparing your application source code...",
+    "Step 2: Connecting the GitHub repository...",
+    "Step 3: GitHub Actions is building the application...",
+    "Step 4: Publishing the application to Azure...",
+    "Step 5: Your website is now live!"
+  ];
+
+  let index = 0;
+
+  function next() {
+    if(index > 0) {
+      document.getElementById("s"+index).classList.add("done");
+    }
+
+    if(index < messages.length) {
+      status.textContent = messages[index];
+      index++;
+      setTimeout(next,900);
+    } else {
+      document.getElementById("s5").classList.add("done");
+      status.style.color = "var(--green)";
+      button.textContent = "Deployment Complete ✓";
+      deploymentRunning = false;
+    }
+  }
+  next();
+}
+
+function resetDeployment() {
+  deploymentRunning = false;
+  document.querySelectorAll(".step").forEach(s=>s.classList.remove("done"));
+  document.getElementById("deployStatus").textContent = "Ready to simulate deployment.";
+  document.getElementById("deployStatus").style.color = "var(--muted)";
+  document.getElementById("deployButton").disabled = false;
+  document.getElementById("deployButton").textContent = "Run Deployment →";
+}
+
+// QUIZ
+const questions = [
+  {
+    q:"What is cloud computing?",
+    options:["Buying physical servers","Using computing resources over the internet","Only storing files on a laptop","Writing code without internet"],
+    answer:1
+  },
+  {
+    q:"Which model provides virtual machines?",
+    options:["SaaS","PaaS","IaaS","DNS"],
+    answer:2
+  },
+  {
+    q:"Which Azure service hosts static websites?",
+    options:["Azure Static Web Apps","Azure SQL Database","Microsoft Entra ID","Azure Virtual Machines"],
+    answer:0
+  },
+  {
+    q:"What does scalability mean?",
+    options:["Deleting applications","Adjusting resources based on demand","Changing passwords","Turning off the internet"],
+    answer:1
+  },
+  {
+    q:"Which service is used for object storage in Azure?",
+    options:["Azure Blob Storage","Azure Functions","Azure Virtual Machines","Microsoft Entra ID"],
+    answer:0
+  },
+  {
+    q:"What is SaaS?",
+    options:["Software as a Service","Storage as a Server","System and Security","Software and Storage"],
+    answer:0
+  },
+  {
+    q:"What is the role of GitHub Actions in a deployment workflow?",
+    options:["Buy cloud credits","Automate development workflows","Replace the database","Manage physical data centres"],
+    answer:1
+  },
+  {
+    q:"Which service helps manage identities and access?",
+    options:["Azure Blob Storage","Microsoft Entra ID","Azure Static Web Apps","Azure SQL Database"],
+    answer:1
+  },
+  {
+    q:"What is a cloud region?",
+    options:["A programming language","A geographical area with cloud infrastructure","A type of database","A user password"],
+    answer:1
+  },
+  {
+    q:"Which model provides a ready-to-use application?",
+    options:["IaaS","PaaS","SaaS","LAN"],
+    answer:2
+  }
+];
+
+let answers = {};
+
+function renderQuiz() {
+  document.getElementById("quizArea").innerHTML = questions.map((q,i)=>`
+    <div class="question">
+      <h3>${i+1}. ${q.q}</h3>
+      ${q.options.map((o,j)=>`
+        <button class="option ${answers[i]===j?'selected':''}"
+          onclick="selectAnswer(${i},${j},this)">
+          ${String.fromCharCode(65+j)}. ${o}
+        </button>
+      `).join("")}
+    </div>
+  `).join("");
+}
+
+function selectAnswer(q,a,button) {
+  answers[q] = a;
+  button.parentElement.querySelectorAll(".option").forEach(o=>{
+    o.style.borderColor = "";
+    o.style.background = "";
+  });
+  button.style.borderColor = "var(--cyan)";
+  button.style.background = "#18314a";
+}
+
+function submitQuiz() {
+  let score = 0;
+  questions.forEach((q,i)=>{
+    if(answers[i]===q.answer) score++;
+  });
+
+  document.getElementById("score").textContent =
+    `Your Score: ${score} / ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+}
+
+function restartQuiz() {
+  answers = {};
+  document.getElementById("score").textContent = "";
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+
+</body>
+</html>
